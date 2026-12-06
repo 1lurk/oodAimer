@@ -383,9 +383,9 @@
         }
 
         // ============================================================
-        // --- VIEWMODEL: TWO ARMS + SIMPLE PISTOL (Valorant-style) ---
-        // Right hand grips pistol. Left hand supports under it.
-        // Exactly two arms — no duplicates.
+        // --- VIEWMODEL: VALORANT-STYLE PISTOL + CONNECTED ARMS ---
+        // Arms are built as connected chains so they read as real limbs,
+        // not floating rectangles. Fingers are individual small boxes.
         // ============================================================
         const viewmodel = new THREE.Group();
         camera.add(viewmodel);
@@ -394,114 +394,245 @@
         const VM_BASE_POS = new THREE.Vector3(0.30, -0.26, -0.60);
         const VM_BASE_SCALE = 1.0;
 
-        // Materials
-        const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x3a4a5c, roughness: 0.85, metalness: 0.15 });
-        const gloveMat  = new THREE.MeshStandardMaterial({ color: 0x22262b, roughness: 0.8,  metalness: 0.2 });
-        const skinMat   = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.7,  metalness: 0.05 });
+        // --- Materials ---
+        const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x2c3a4a, roughness: 0.9, metalness: 0.1 });
+        const sleeveAccentMat = new THREE.MeshStandardMaterial({ color: 0x1a2230, roughness: 0.85, metalness: 0.15 });
+        const gloveMat  = new THREE.MeshStandardMaterial({ color: 0x1e2126, roughness: 0.8, metalness: 0.25 });
+        const gloveAccentMat = new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.75, metalness: 0.3 });
+        const skinMat   = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.7, metalness: 0.05 });
 
-        const gunBodyMat  = new THREE.MeshStandardMaterial({ color: 0x2b2f33, roughness: 0.55, metalness: 0.6 });
-        const gunSlideMat = new THREE.MeshStandardMaterial({ color: 0x3d4248, roughness: 0.45, metalness: 0.75 });
-        const gunGripMat  = new THREE.MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.9,  metalness: 0.1 });
-        const gunAccentMat= new THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0x331500, roughness: 0.3, metalness: 0.6 });
+        // Valorant-style gun materials — angular, matte with metallic accents
+        const gunFrameMat  = new THREE.MeshStandardMaterial({ color: 0x1e2228, roughness: 0.5, metalness: 0.7 });
+        const gunSlideMat  = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.4, metalness: 0.8 });
+        const gunGripMat   = new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.9, metalness: 0.15 });
+        const gunAccentMat = new THREE.MeshStandardMaterial({ color: 0xff4655, emissive: 0x441018, roughness: 0.4, metalness: 0.6 });
+        const gunBarrelMat = new THREE.MeshStandardMaterial({ color: 0x0f1114, roughness: 0.3, metalness: 0.9 });
+        const gunSightMat  = new THREE.MeshStandardMaterial({ color: 0xff4655, emissive: 0x331015, roughness: 0.4, metalness: 0.5 });
 
-        // ==================== PISTOL (built first so arms can target it) ====================
+        // Helper: create a rounded box via extrude for a more "Valorant" angular look
+        // We'll use simple boxes but with slight bevels via scaled child meshes.
+
+        // ==================== PISTOL (Valorant-style, built first) ====================
+        // The pistol group origin is at the grip's top-rear (where the hand wraps)
         const pistol = new THREE.Group();
         pistol.position.set(0.02, -0.16, -0.30);
         viewmodel.add(pistol);
 
-        // Frame
-        const gunFrame = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.10, 0.26), gunBodyMat);
+        // --- Main frame (lower receiver) ---
+        const gunFrame = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.24), gunFrameMat);
+        gunFrame.position.set(0, 0.02, -0.02);
         pistol.add(gunFrame);
 
-        // Slide
-        const gunSlide = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.06, 0.30), gunSlideMat);
-        gunSlide.position.set(0, 0.075, -0.01);
+        // Angled front of frame (Valorant-like bevel)
+        const gunFrameFront = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.06, 0.05), gunFrameMat);
+        gunFrameFront.position.set(0, 0.02, -0.155);
+        gunFrameFront.rotation.x = -0.15;
+        pistol.add(gunFrameFront);
+
+        // --- Slide (upper) — slightly wider, with a beveled top ---
+        const gunSlide = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.055, 0.30), gunSlideMat);
+        gunSlide.position.set(0, 0.085, -0.03);
         pistol.add(gunSlide);
 
-        // Barrel accent
-        const gunTip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.03), gunAccentMat);
-        gunTip.position.set(0, 0.05, -0.16);
-        pistol.add(gunTip);
+        // Slide top bevel (thinner strip on top for angular look)
+        const gunSlideTop = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.28), gunSlideMat);
+        gunSlideTop.position.set(0, 0.118, -0.03);
+        pistol.add(gunSlideTop);
 
-        // Grip
-        const gunGrip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.16, 0.09), gunGripMat);
-        gunGrip.position.set(0, -0.10, 0.09);
-        gunGrip.rotation.x = 0.18;
+        // --- Barrel (protruding from slide) ---
+        const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.10, 8), gunBarrelMat);
+        gunBarrel.rotation.x = Math.PI / 2;
+        gunBarrel.position.set(0, 0.09, -0.19);
+        pistol.add(gunBarrel);
+
+        // Barrel shroud / compensator (Valorant-style angular tip)
+        const gunCompensator = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.04), gunAccentMat);
+        gunCompensator.position.set(0, 0.09, -0.235);
+        pistol.add(gunCompensator);
+
+        // --- Grip (angled back, with grip texture panels) ---
+        const gunGrip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.15, 0.08), gunGripMat);
+        gunGrip.position.set(0, -0.085, 0.075);
+        gunGrip.rotation.x = 0.22;
         pistol.add(gunGrip);
 
-        // Trigger guard
-        const triggerGuard = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 6, 10), gunBodyMat);
-        triggerGuard.position.set(0, -0.045, 0.02);
-        triggerGuard.rotation.x = Math.PI / 2;
-        pistol.add(triggerGuard);
+        // Grip side panels (accent lines)
+        const gripPanelL = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.10, 0.06), gunAccentMat);
+        gripPanelL.position.set(-0.038, -0.085, 0.075);
+        gripPanelL.rotation.x = 0.22;
+        pistol.add(gripPanelL);
+        const gripPanelR = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.10, 0.06), gunAccentMat);
+        gripPanelR.position.set(0.038, -0.085, 0.075);
+        gripPanelR.rotation.x = 0.22;
+        pistol.add(gripPanelR);
 
-        // Front sight
-        const frontSight = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.02, 0.015), gunAccentMat);
-        frontSight.position.set(0, 0.11, -0.13);
+        // Grip base (magazine baseplate)
+        const gripBase = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.02, 0.09), gunGripMat);
+        gripBase.position.set(0, -0.16, 0.09);
+        gripBase.rotation.x = 0.22;
+        pistol.add(gripBase);
+
+        // --- Trigger guard (angular, Valorant-style) ---
+        const triggerGuardFront = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.05, 0.012), gunFrameMat);
+        triggerGuardFront.position.set(0, -0.03, -0.01);
+        pistol.add(triggerGuardFront);
+
+        const triggerGuardBottom = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.012), gunFrameMat);
+        triggerGuardBottom.position.set(0, -0.055, -0.01);
+        pistol.add(triggerGuardBottom);
+
+        const triggerGuardRear = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.04, 0.012), gunFrameMat);
+        triggerGuardRear.position.set(0, -0.035, 0.05);
+        pistol.add(triggerGuardRear);
+
+        // Trigger
+        const trigger = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.025, 0.008), gunAccentMat);
+        trigger.position.set(0, -0.03, 0.02);
+        trigger.rotation.x = 0.2;
+        pistol.add(trigger);
+
+        // --- Sights (front + rear) ---
+        const frontSight = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.018, 0.008), gunSightMat);
+        frontSight.position.set(0, 0.128, -0.15);
         pistol.add(frontSight);
 
-        // Rear sight
-        const rearSightL = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.02, 0.015), gunAccentMat);
-        rearSightL.position.set(-0.025, 0.11, 0.11);
+        const rearSightL = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.018, 0.01), gunSightMat);
+        rearSightL.position.set(-0.022, 0.128, 0.09);
         pistol.add(rearSightL);
-        const rearSightR = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.02, 0.015), gunAccentMat);
-        rearSightR.position.set(0.025, 0.11, 0.11);
+        const rearSightR = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.018, 0.01), gunSightMat);
+        rearSightR.position.set(0.022, 0.128, 0.09);
         pistol.add(rearSightR);
 
-        // Muzzle flash
+        // --- Muzzle flash ---
         const muzzleFlash = new THREE.Mesh(
-            new THREE.SphereGeometry(0.07, 8, 8),
+            new THREE.SphereGeometry(0.06, 8, 8),
             new THREE.MeshBasicMaterial({ color: 0xffdd44, transparent: true, opacity: 0.9 })
         );
-        muzzleFlash.position.set(0, 0.05, -0.20);
+        muzzleFlash.position.set(0, 0.09, -0.26);
         muzzleFlash.visible = false;
         pistol.add(muzzleFlash);
 
-        // ==================== RIGHT ARM (grip hand) ====================
-        // Comes from bottom-right. One upper arm, one forearm, one hand.
-        const rUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.36), sleeveMat);
-        rUpperArm.position.set(0.26, -0.14, 0.24);
-        rUpperArm.rotation.set(0.25, 0.30, 0);
+        // ============================================================
+        // --- ARMS: CONNECTED CHAINS WITH JOINTS + FINGERS ---
+        // Each arm is: upper arm → elbow sphere → forearm → wrist sphere → hand → fingers
+        // This makes them read as real limbs, not floating rectangles.
+        // ============================================================
+
+        // === RIGHT ARM (grip hand) ===
+        // Upper arm comes from bottom-right of screen
+        const rUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.32), sleeveMat);
+        rUpperArm.position.set(0.28, -0.18, 0.20);
+        rUpperArm.rotation.set(0.35, 0.35, 0.05);
         viewmodel.add(rUpperArm);
 
-        const rForearm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.32), sleeveMat);
-        rForearm.position.set(0.14, -0.20, 0.02);
-        rForearm.rotation.set(-0.05, 0.15, 0);
+        // Elbow joint (sphere) — connects upper arm to forearm
+        const rElbow = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), sleeveAccentMat);
+        rElbow.position.set(0.20, -0.22, 0.05);
+        viewmodel.add(rElbow);
+
+        // Forearm
+        const rForearm = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.095, 0.28), sleeveMat);
+        rForearm.position.set(0.13, -0.24, -0.06);
+        rForearm.rotation.set(0.05, 0.15, 0);
         viewmodel.add(rForearm);
 
-        const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.12, 0.16), gloveMat);
-        rHand.position.set(0.05, -0.23, -0.18);
+        // Wrist joint
+        const rWrist = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), gloveAccentMat);
+        rWrist.position.set(0.075, -0.245, -0.19);
+        viewmodel.add(rWrist);
+
+        // Hand (palm wrapping grip)
+        const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.09, 0.13), gloveMat);
+        rHand.position.set(0.05, -0.26, -0.20);
         rHand.rotation.set(0.18, 0.08, 0);
         viewmodel.add(rHand);
 
-        // ==================== LEFT ARM (support hand) ====================
-        // Comes from bottom-left. One upper arm, one forearm, one hand.
-        const lUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.36), sleeveMat);
-        lUpperArm.position.set(-0.34, -0.16, 0.22);
-        lUpperArm.rotation.set(0.28, -0.40, 0);
+        // Right hand fingers wrapping the grip (4 fingers + thumb)
+        // Fingers point forward (negative Z) and curve around the grip
+        const rFingerGeo = new THREE.BoxGeometry(0.022, 0.022, 0.06);
+        for (let i = 0; i < 4; i++) {
+            const finger = new THREE.Mesh(rFingerGeo, gloveMat);
+            finger.position.set(
+                0.05 + (i - 1.5) * 0.024,   // spread across the grip
+                -0.29 - i * 0.005,          // slight downward stagger
+                -0.235 - i * 0.01           // wrap forward around grip
+            );
+            finger.rotation.set(0.35, 0.08, 0);
+            viewmodel.add(finger);
+            // Fingertip (skin tone, tiny)
+            const tip = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.018), skinMat);
+            tip.position.copy(finger.position);
+            tip.position.z -= 0.035;
+            tip.rotation.copy(finger.rotation);
+            viewmodel.add(tip);
+        }
+
+        // Right thumb (wraps over the top of the grip from the right side)
+        const rThumb = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, 0.055), gloveMat);
+        rThumb.position.set(0.085, -0.235, -0.19);
+        rThumb.rotation.set(0.5, 0.3, 0.2);
+        viewmodel.add(rThumb);
+        const rThumbTip = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.02), skinMat);
+        rThumbTip.position.set(0.075, -0.215, -0.225);
+        rThumbTip.rotation.copy(rThumb.rotation);
+        viewmodel.add(rThumbTip);
+
+        // === LEFT ARM (support hand, cups under the pistol) ===
+        // Upper arm comes from bottom-left of screen
+        const lUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.32), sleeveMat);
+        lUpperArm.position.set(-0.32, -0.20, 0.18);
+        lUpperArm.rotation.set(0.35, -0.4, -0.05);
         viewmodel.add(lUpperArm);
 
-        const lForearm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.34), sleeveMat);
-        lForearm.position.set(-0.18, -0.24, -0.02);
-        lForearm.rotation.set(-0.05, -0.55, 0);
+        // Elbow joint
+        const lElbow = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), sleeveAccentMat);
+        lElbow.position.set(-0.24, -0.25, 0.03);
+        viewmodel.add(lElbow);
+
+        // Forearm
+        const lForearm = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.095, 0.30), sleeveMat);
+        lForearm.position.set(-0.16, -0.27, -0.08);
+        lForearm.rotation.set(0.05, -0.5, 0);
         viewmodel.add(lForearm);
 
-        const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.11, 0.15), gloveMat);
-        lHand.position.set(-0.06, -0.26, -0.20);
-        lHand.rotation.set(0.12, -0.15, 0);
+        // Wrist joint
+        const lWrist = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), gloveAccentMat);
+        lWrist.position.set(-0.09, -0.28, -0.20);
+        viewmodel.add(lWrist);
+
+        // Hand (supporting palm under the pistol)
+        const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.085, 0.13), gloveMat);
+        lHand.position.set(-0.055, -0.29, -0.21);
+        lHand.rotation.set(0.15, -0.2, 0);
         viewmodel.add(lHand);
 
-        // ==================== SMALL DETAIL: fingers/knuckles ====================
-        // Just two tiny skin-toned boxes on each hand to suggest fingers — simple, not duplicated arms.
-        const rFingers = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.04, 0.10), skinMat);
-        rFingers.position.set(0.05, -0.28, -0.22);
-        rFingers.rotation.set(0.18, 0.08, 0);
-        viewmodel.add(rFingers);
+        // Left hand fingers wrapping up around the grip (from the left side)
+        const lFingerGeo = new THREE.BoxGeometry(0.022, 0.022, 0.06);
+        for (let i = 0; i < 4; i++) {
+            const finger = new THREE.Mesh(lFingerGeo, gloveMat);
+            finger.position.set(
+                -0.055 + (i - 1.5) * 0.024,  // spread across the grip base
+                -0.30 + i * 0.005,            // slight upward stagger
+                -0.235 - i * 0.01             // wrap forward
+            );
+            finger.rotation.set(0.35, -0.2, 0);
+            viewmodel.add(finger);
+            const tip = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.018), skinMat);
+            tip.position.copy(finger.position);
+            tip.position.z -= 0.035;
+            tip.rotation.copy(finger.rotation);
+            viewmodel.add(tip);
+        }
 
-        const lFingers = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.04, 0.10), skinMat);
-        lFingers.position.set(-0.06, -0.30, -0.24);
-        lFingers.rotation.set(0.12, -0.15, 0);
-        viewmodel.add(lFingers);
+        // Left thumb (wraps over the top from the left)
+        const lThumb = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, 0.055), gloveMat);
+        lThumb.position.set(-0.09, -0.255, -0.195);
+        lThumb.rotation.set(0.5, -0.3, -0.2);
+        viewmodel.add(lThumb);
+        const lThumbTip = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.02), skinMat);
+        lThumbTip.position.set(-0.075, -0.235, -0.225);
+        lThumbTip.rotation.copy(lThumb.rotation);
+        viewmodel.add(lThumbTip);
 
         // Set base transform
         viewmodel.position.copy(VM_BASE_POS);
@@ -601,123 +732,4 @@
             camera.updateProjectionMatrix();
         });
 
-        // --- VIEWMODEL SLIDER ---
-        viewmodelSlider.addEventListener('input', (e) => {
-            viewmodelAmount = parseFloat(e.target.value);
-            viewmodelValue.textContent = viewmodelAmount.toFixed(2);
-            applyViewmodel(viewmodelAmount);
-        });
-
-        // --- SETTINGS TOGGLE ---
-        function openSettings() {
-            if (settingsOpen) return;
-            settingsOpen = true;
-            settingsPage.classList.add('active');
-            if (controls.isLocked) controls.unlock();
-            sensitivitySlider.value = sensitivity;
-            sensitivityValue.textContent = sensitivity.toFixed(2);
-            fovSlider.value = currentFov;
-            fovValue.textContent = currentFov;
-            viewmodelSlider.value = viewmodelAmount;
-            viewmodelValue.textContent = viewmodelAmount.toFixed(2);
-        }
-
-        function closeSettings() {
-            if (!settingsOpen) return;
-            settingsOpen = false;
-            settingsPage.classList.remove('active');
-        }
-
-        // --- EVENT LISTENERS ---
-        document.addEventListener('mousedown', (e) => {
-            if (settingsOpen) return;
-            if (!controls.isLocked) {
-                controls.lock();
-                return;
-            }
-            if (e.button === 0) shoot();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.code === 'KeyP') {
-                e.preventDefault();
-                if (settingsOpen) closeSettings();
-                else openSettings();
-                return;
-            }
-
-            if (settingsOpen) return;
-
-            if (e.code === 'Space' && controls.isLocked) {
-                e.preventDefault();
-                shoot();
-            }
-        });
-
-        // --- FPS COUNTER ---
-        let frameCount = 0;
-        let lastFpsUpdate = performance.now();
-        let fpsHistory = [];
-
-        function updateFPS(now) {
-            frameCount++;
-            if (now - lastFpsUpdate >= 200) {
-                const elapsed = now - lastFpsUpdate;
-                const currentFps = Math.round((frameCount * 1000) / elapsed);
-                fpsHistory.push(currentFps);
-                if (fpsHistory.length > 3) fpsHistory.shift();
-                const avgFps = Math.round(fpsHistory.reduce((a, b) => a + b, 0) / fpsHistory.length);
-                fpsElement.textContent = `FPS: ${avgFps}`;
-                if (avgFps < 30) fpsElement.style.color = '#ff5555';
-                else if (avgFps < 50) fpsElement.style.color = '#ffaa00';
-                else fpsElement.style.color = '#0f0';
-                frameCount = 0;
-                lastFpsUpdate = now;
-            }
-        }
-
-        // --- ANIMATION LOOP (uncapped FPS) ---
-        let time = 0;
-        let lastTime = performance.now();
-
-        function animate(now) {
-            setTimeout(() => animate(performance.now()), 0);
-
-            const delta = Math.min(0.05, (now - lastTime) / 1000);
-            lastTime = now;
-
-            updateFPS(now);
-
-            time += delta;
-            targets.forEach((target, index) => {
-                const pulse = 1 + Math.sin(time * 3 + index) * 0.05;
-                target.mesh.scale.set(pulse, pulse, pulse);
-            });
-
-            renderer.render(scene, camera);
-        }
-
-        setTimeout(() => animate(performance.now()), 0);
-
-        // --- WINDOW RESIZE ---
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        });
-
-        // --- POINTER LOCK UI ---
-        controls.addEventListener('lock', () => {
-            infoEl.innerHTML = '🎯 oodAimer';
-        });
-        controls.addEventListener('unlock', () => {
-            if (!settingsOpen) {
-                infoEl.innerHTML = '🔫 CLICK TO PLAY';
-            }
-        });
-
-        console.log('oodAimer ready. Two arms only — right grip, left support.');
-    </script>
-</body>
-</html>
+        // --- VIEW
