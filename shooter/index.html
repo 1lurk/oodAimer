@@ -8,212 +8,25 @@
         * {
             font-family: 'JetBrainsMonoNL Nerd Font Propo', 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
         }
-
-        body {
-            margin: 0;
-            overflow: hidden;
-            background-color: black;
-        }
-        #fps-counter {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            color: #0f0;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: 600;
-            pointer-events: none;
-            z-index: 30;
-            border: 1px solid #0f0;
-            backdrop-filter: blur(2px);
-            letter-spacing: 0.5px;
-            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
-        }
-        #info {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 8px 24px;
-            border-radius: 40px;
-            pointer-events: none;
-            font-size: 18px;
-            letter-spacing: 1px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,0.2);
-            z-index: 10;
-            white-space: nowrap;
-        }
-        #score {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: #ffaa00;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-size: 22px;
-            font-weight: bold;
-            pointer-events: none;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,170,0,0.4);
-            z-index: 10;
-        }
-        #crosshair {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 20px;
-            height: 20px;
-            transform: translate(-50%, -50%);
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 20;
-            box-shadow: 0 0 10px rgba(0,0,0,0.5);
-        }
-        #crosshair::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 4px;
-            height: 4px;
-            background: white;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-        }
-        #hitmarker {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 30px;
-            height: 30px;
-            transform: translate(-50%, -50%);
-            border: 2px solid red;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.1s;
-            z-index: 25;
-            box-shadow: 0 0 15px red;
-        }
-        #controls {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            color: rgba(255,255,255,0.6);
-            background: rgba(0,0,0,0.5);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            z-index: 10;
-            backdrop-filter: blur(4px);
-        }
-
-        /* --- SETTINGS PAGE --- */
-        #settings-page {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 20, 0.92);
-            backdrop-filter: blur(8px);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            color: white;
-            gap: 20px;
-        }
-        #settings-page.active {
-            display: flex;
-        }
-        #settings-page h1 {
-            font-size: 36px;
-            margin: 0 0 10px 0;
-            color: #ffaa00;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            text-shadow: 0 0 20px rgba(255, 170, 0, 0.5);
-        }
-        .setting-row {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px 50px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            width: 420px;
-            box-sizing: border-box;
-        }
-        .setting-row label {
-            font-size: 18px;
-            color: #ccc;
-            letter-spacing: 2px;
-        }
-        .setting-row .value {
-            font-size: 26px;
-            font-weight: bold;
-            color: #ffaa00;
-        }
-        #sensitivity-slider,
-        #fov-slider,
-        #viewmodel-slider {
-            width: 100%;
-            height: 8px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            outline: none;
-            cursor: pointer;
-        }
-        #sensitivity-slider::-webkit-slider-thumb,
-        #fov-slider::-webkit-slider-thumb,
-        #viewmodel-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 22px;
-            height: 22px;
-            background: #ffaa00;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(255, 170, 0, 0.8);
-            border: 2px solid white;
-        }
-        #sensitivity-slider::-moz-range-thumb,
-        #fov-slider::-moz-range-thumb,
-        #viewmodel-slider::-moz-range-thumb {
-            width: 22px;
-            height: 22px;
-            background: #ffaa00;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(255, 170, 0, 0.8);
-            border: 2px solid white;
-        }
-        .settings-hint {
-            margin-top: 10px;
-            font-size: 15px;
-            color: #888;
-            letter-spacing: 1px;
-        }
-        .settings-hint kbd {
-            background: rgba(255,255,255,0.1);
-            padding: 4px 10px;
-            border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #ffaa00;
-        }
+        body { margin: 0; overflow: hidden; background-color: black; }
+        #fps-counter { position: absolute; top: 12px; left: 12px; color: #0f0; background: rgba(0,0,0,0.75); padding: 6px 14px; border-radius: 30px; font-size: 16px; font-weight: 600; pointer-events: none; z-index: 30; border: 1px solid #0f0; backdrop-filter: blur(2px); box-shadow: 0 0 10px rgba(0,255,0,0.3); }
+        #info { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: white; background: rgba(0,0,0,0.7); padding: 8px 24px; border-radius: 40px; pointer-events: none; font-size: 18px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2); z-index: 10; white-space: nowrap; }
+        #score { position: absolute; top: 20px; right: 20px; color: #ffaa00; background: rgba(0,0,0,0.7); padding: 10px 24px; border-radius: 40px; font-size: 22px; font-weight: bold; pointer-events: none; backdrop-filter: blur(4px); border: 1px solid rgba(255,170,0,0.4); z-index: 10; }
+        #crosshair { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; transform: translate(-50%,-50%); border: 2px solid rgba(255,255,255,0.9); border-radius: 50%; pointer-events: none; z-index: 20; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        #crosshair::after { content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: white; transform: translate(-50%,-50%); border-radius: 50%; }
+        #hitmarker { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; transform: translate(-50%,-50%); border: 2px solid red; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.1s; z-index: 25; box-shadow: 0 0 15px red; }
+        #controls { position: absolute; bottom: 20px; left: 20px; color: rgba(255,255,255,0.6); background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 20px; font-size: 14px; z-index: 10; backdrop-filter: blur(4px); }
+        #settings-page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,20,0.92); backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100; color: white; gap: 20px; }
+        #settings-page.active { display: flex; }
+        #settings-page h1 { font-size: 36px; margin: 0 0 10px 0; color: #ffaa00; letter-spacing: 4px; text-transform: uppercase; }
+        .setting-row { display: flex; flex-direction: column; align-items: center; gap: 12px; background: rgba(255,255,255,0.05); padding: 20px 50px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); width: 420px; box-sizing: border-box; }
+        .setting-row label { font-size: 18px; color: #ccc; letter-spacing: 2px; }
+        .setting-row .value { font-size: 26px; font-weight: bold; color: #ffaa00; }
+        #sensitivity-slider, #fov-slider, #viewmodel-slider { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.15); border-radius: 10px; outline: none; cursor: pointer; }
+        #sensitivity-slider::-webkit-slider-thumb, #fov-slider::-webkit-slider-thumb, #viewmodel-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; background: #ffaa00; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+        #sensitivity-slider::-moz-range-thumb, #fov-slider::-moz-range-thumb, #viewmodel-slider::-moz-range-thumb { width: 22px; height: 22px; background: #ffaa00; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+        .settings-hint { margin-top: 10px; font-size: 15px; color: #888; }
+        .settings-hint kbd { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); color: #ffaa00; }
     </style>
 </head>
 <body>
@@ -224,32 +37,26 @@
     <div id="hitmarker"></div>
     <div id="controls">Click to shoot · P settings</div>
 
-    <!-- SETTINGS PAGE -->
     <div id="settings-page">
         <h1>⚙ Settings</h1>
-
         <div class="setting-row">
             <label>SENSITIVITY</label>
             <div class="value" id="sensitivity-value">1.00</div>
             <input type="range" id="sensitivity-slider" min="0.1" max="5.0" step="0.05" value="1.0">
         </div>
-
         <div class="setting-row">
             <label>FOV</label>
             <div class="value" id="fov-value">90</div>
             <input type="range" id="fov-slider" min="70" max="120" step="1" value="90">
         </div>
-
         <div class="setting-row">
             <label>VIEWMODEL</label>
             <div class="value" id="viewmodel-value">1.00</div>
             <input type="range" id="viewmodel-slider" min="0.0" max="1.0" step="0.05" value="1.0">
         </div>
-
         <div class="settings-hint">Press <kbd>P</kbd> to close</div>
     </div>
 
-    <!-- Import Three.js and PointerLockControls from CDN -->
     <script type="importmap">
         {
             "imports": {
@@ -263,7 +70,7 @@
         import * as THREE from 'three';
         import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 
-        // --- SCENE SETUP ---
+        // --- SCENE ---
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x111122);
         scene.fog = new THREE.Fog(0x111122, 25, 70);
@@ -271,50 +78,37 @@
         const camera = new THREE.PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.1, 1000);
         camera.position.set(0, 1.7, 6);
 
-        const renderer = new THREE.WebGLRenderer({
-            antialias: false,
-            powerPreference: "high-performance",
-            stencil: false,
-            depth: true
-        });
+        const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance", stencil: false, depth: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.shadowMap.enabled = false;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         document.body.appendChild(renderer.domElement);
 
-        // --- CONTROLS ---
         const controls = new PointerLockControls(camera, renderer.domElement);
 
-        // --- LIGHTING ---
-        const ambientLight = new THREE.AmbientLight(0x606080);
-        scene.add(ambientLight);
-
+        // --- LIGHTS ---
+        scene.add(new THREE.AmbientLight(0x606080));
         const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
         dirLight.position.set(5, 15, 10);
-        dirLight.castShadow = false;
         scene.add(dirLight);
-
         const fillLight = new THREE.PointLight(0x4466ff, 0.5);
         fillLight.position.set(0, 3, 10);
         scene.add(fillLight);
 
         // --- GROUND ---
-        const groundGeometry = new THREE.CircleGeometry(40, 24);
-        const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x2a2a3a, roughness: 0.9, metalness: 0.1 });
-        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        const ground = new THREE.Mesh(
+            new THREE.CircleGeometry(40, 24),
+            new THREE.MeshStandardMaterial({ color: 0x2a2a3a, roughness: 0.9, metalness: 0.1 })
+        );
         ground.rotation.x = -Math.PI / 2;
-        ground.position.y = 0;
         scene.add(ground);
 
         // --- WALL ---
-        const WALL_WIDTH = 20;
-        const WALL_HEIGHT = 10;
-        const WALL_Z = -10;
-        const WALL_Y = 5;
-
-        const wallGeometry = new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT);
-        const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.8, metalness: 0.2 });
-        const wall = new THREE.Mesh(wallGeometry, wallMaterial);
+        const WALL_WIDTH = 20, WALL_HEIGHT = 10, WALL_Z = -10, WALL_Y = 5;
+        const wall = new THREE.Mesh(
+            new THREE.PlaneGeometry(WALL_WIDTH, WALL_HEIGHT),
+            new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.8, metalness: 0.2 })
+        );
         wall.position.set(0, WALL_Y, WALL_Z);
         scene.add(wall);
 
@@ -323,23 +117,14 @@
         wallGrid.position.set(0, WALL_Y, WALL_Z + 0.05);
         scene.add(wallGrid);
 
-        const wallEdges = new THREE.LineSegments(
-            new THREE.EdgesGeometry(wallGeometry),
-            new THREE.LineBasicMaterial({ color: 0x445588 })
-        );
-        wallEdges.position.copy(wall.position);
-        scene.add(wallEdges);
-
         // --- TARGETS ---
         const targets = [];
         const targetGeometry = new THREE.SphereGeometry(0.6, 20, 20);
         const targetMaterial = new THREE.MeshStandardMaterial({ color: 0xff3366, emissive: 0x550011, roughness: 0.3 });
 
         const MARGIN = 1.0;
-        const MIN_X = -WALL_WIDTH / 2 + MARGIN;
-        const MAX_X =  WALL_WIDTH / 2 - MARGIN;
-        const MIN_Y = WALL_Y - WALL_HEIGHT / 2 + MARGIN;
-        const MAX_Y = WALL_Y + WALL_HEIGHT / 2 - MARGIN;
+        const MIN_X = -WALL_WIDTH / 2 + MARGIN, MAX_X = WALL_WIDTH / 2 - MARGIN;
+        const MIN_Y = WALL_Y - WALL_HEIGHT / 2 + MARGIN, MAX_Y = WALL_Y + WALL_HEIGHT / 2 - MARGIN;
 
         function randomWallPosition() {
             const x = MIN_X + Math.random() * (MAX_X - MIN_X);
@@ -351,21 +136,16 @@
 
         function spawnTargetRandom() {
             let slot = -1;
-            for (let i = 0; i < 3; i++) {
-                if (!activeSlots.has(i)) { slot = i; break; }
-            }
+            for (let i = 0; i < 3; i++) { if (!activeSlots.has(i)) { slot = i; break; } }
             if (slot === -1) return null;
-
             const pos = randomWallPosition();
             const mesh = new THREE.Mesh(targetGeometry, targetMaterial.clone());
             mesh.position.copy(pos);
             mesh.userData.slot = slot;
             scene.add(mesh);
-
-            const target = { mesh, health: 1, slot };
-            targets.push(target);
+            targets.push({ mesh, health: 1, slot });
             activeSlots.add(slot);
-            return target;
+            return mesh;
         }
 
         for (let i = 0; i < 3; i++) spawnTargetRandom();
@@ -376,16 +156,11 @@
             const idx = targets.findIndex(t => t.mesh === oldMesh);
             if (idx !== -1) targets.splice(idx, 1);
             activeSlots.delete(slot);
-
-            setTimeout(() => {
-                spawnTargetRandom();
-            }, 350);
+            setTimeout(() => spawnTargetRandom(), 350);
         }
 
         // ============================================================
-        // --- VIEWMODEL: VALORANT-STYLE PISTOL + CONNECTED ARMS ---
-        // Arms are built as connected chains so they read as real limbs,
-        // not floating rectangles. Fingers are individual small boxes.
+        // --- VIEWMODEL ---
         // ============================================================
         const viewmodel = new THREE.Group();
         camera.add(viewmodel);
@@ -394,104 +169,87 @@
         const VM_BASE_POS = new THREE.Vector3(0.30, -0.26, -0.60);
         const VM_BASE_SCALE = 1.0;
 
-        // --- Materials ---
+        // Materials
         const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x2c3a4a, roughness: 0.9, metalness: 0.1 });
         const sleeveAccentMat = new THREE.MeshStandardMaterial({ color: 0x1a2230, roughness: 0.85, metalness: 0.15 });
-        const gloveMat  = new THREE.MeshStandardMaterial({ color: 0x1e2126, roughness: 0.8, metalness: 0.25 });
+        const gloveMat = new THREE.MeshStandardMaterial({ color: 0x1e2126, roughness: 0.8, metalness: 0.25 });
         const gloveAccentMat = new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.75, metalness: 0.3 });
-        const skinMat   = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.7, metalness: 0.05 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.7, metalness: 0.05 });
 
-        // Valorant-style gun materials — angular, matte with metallic accents
-        const gunFrameMat  = new THREE.MeshStandardMaterial({ color: 0x1e2228, roughness: 0.5, metalness: 0.7 });
-        const gunSlideMat  = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.4, metalness: 0.8 });
-        const gunGripMat   = new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.9, metalness: 0.15 });
+        const gunFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e2228, roughness: 0.5, metalness: 0.7 });
+        const gunSlideMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.4, metalness: 0.8 });
+        const gunGripMat = new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.9, metalness: 0.15 });
         const gunAccentMat = new THREE.MeshStandardMaterial({ color: 0xff4655, emissive: 0x441018, roughness: 0.4, metalness: 0.6 });
         const gunBarrelMat = new THREE.MeshStandardMaterial({ color: 0x0f1114, roughness: 0.3, metalness: 0.9 });
-        const gunSightMat  = new THREE.MeshStandardMaterial({ color: 0xff4655, emissive: 0x331015, roughness: 0.4, metalness: 0.5 });
+        const gunSightMat = new THREE.MeshStandardMaterial({ color: 0xff4655, emissive: 0x331015, roughness: 0.4, metalness: 0.5 });
 
-        // Helper: create a rounded box via extrude for a more "Valorant" angular look
-        // We'll use simple boxes but with slight bevels via scaled child meshes.
-
-        // ==================== PISTOL (Valorant-style, built first) ====================
-        // The pistol group origin is at the grip's top-rear (where the hand wraps)
+        // ==================== PISTOL ====================
         const pistol = new THREE.Group();
         pistol.position.set(0.02, -0.16, -0.30);
         viewmodel.add(pistol);
 
-        // --- Main frame (lower receiver) ---
         const gunFrame = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.24), gunFrameMat);
         gunFrame.position.set(0, 0.02, -0.02);
         pistol.add(gunFrame);
 
-        // Angled front of frame (Valorant-like bevel)
         const gunFrameFront = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.06, 0.05), gunFrameMat);
         gunFrameFront.position.set(0, 0.02, -0.155);
         gunFrameFront.rotation.x = -0.15;
         pistol.add(gunFrameFront);
 
-        // --- Slide (upper) — slightly wider, with a beveled top ---
         const gunSlide = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.055, 0.30), gunSlideMat);
         gunSlide.position.set(0, 0.085, -0.03);
         pistol.add(gunSlide);
 
-        // Slide top bevel (thinner strip on top for angular look)
         const gunSlideTop = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.28), gunSlideMat);
         gunSlideTop.position.set(0, 0.118, -0.03);
         pistol.add(gunSlideTop);
 
-        // --- Barrel (protruding from slide) ---
         const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.10, 8), gunBarrelMat);
         gunBarrel.rotation.x = Math.PI / 2;
         gunBarrel.position.set(0, 0.09, -0.19);
         pistol.add(gunBarrel);
 
-        // Barrel shroud / compensator (Valorant-style angular tip)
         const gunCompensator = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.04), gunAccentMat);
         gunCompensator.position.set(0, 0.09, -0.235);
         pistol.add(gunCompensator);
 
-        // --- Grip (angled back, with grip texture panels) ---
         const gunGrip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.15, 0.08), gunGripMat);
         gunGrip.position.set(0, -0.085, 0.075);
         gunGrip.rotation.x = 0.22;
         pistol.add(gunGrip);
 
-        // Grip side panels (accent lines)
         const gripPanelL = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.10, 0.06), gunAccentMat);
         gripPanelL.position.set(-0.038, -0.085, 0.075);
         gripPanelL.rotation.x = 0.22;
         pistol.add(gripPanelL);
+
         const gripPanelR = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.10, 0.06), gunAccentMat);
         gripPanelR.position.set(0.038, -0.085, 0.075);
         gripPanelR.rotation.x = 0.22;
         pistol.add(gripPanelR);
 
-        // Grip base (magazine baseplate)
         const gripBase = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.02, 0.09), gunGripMat);
         gripBase.position.set(0, -0.16, 0.09);
         gripBase.rotation.x = 0.22;
         pistol.add(gripBase);
 
-        // --- Trigger guard (angular, Valorant-style) ---
-        const triggerGuardFront = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.05, 0.012), gunFrameMat);
-        triggerGuardFront.position.set(0, -0.03, -0.01);
-        pistol.add(triggerGuardFront);
+        // Trigger guard
+        const tgFront = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.05, 0.012), gunFrameMat);
+        tgFront.position.set(0, -0.03, -0.01);
+        pistol.add(tgFront);
+        const tgBottom = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.012), gunFrameMat);
+        tgBottom.position.set(0, -0.055, -0.01);
+        pistol.add(tgBottom);
+        const tgRear = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.04, 0.012), gunFrameMat);
+        tgRear.position.set(0, -0.035, 0.05);
+        pistol.add(tgRear);
 
-        const triggerGuardBottom = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.012), gunFrameMat);
-        triggerGuardBottom.position.set(0, -0.055, -0.01);
-        pistol.add(triggerGuardBottom);
-
-        const triggerGuardRear = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.04, 0.012), gunFrameMat);
-        triggerGuardRear.position.set(0, -0.035, 0.05);
-        pistol.add(triggerGuardRear);
-
-        // Trigger
         const trigger = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.025, 0.008), gunAccentMat);
         trigger.position.set(0, -0.03, 0.02);
         trigger.rotation.x = 0.2;
         pistol.add(trigger);
 
-        // --- Sights (front + rear) ---
         const frontSight = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.018, 0.008), gunSightMat);
         frontSight.position.set(0, 0.128, -0.15);
         pistol.add(frontSight);
@@ -503,7 +261,6 @@
         rearSightR.position.set(0.022, 0.128, 0.09);
         pistol.add(rearSightR);
 
-        // --- Muzzle flash ---
         const muzzleFlash = new THREE.Mesh(
             new THREE.SphereGeometry(0.06, 8, 8),
             new THREE.MeshBasicMaterial({ color: 0xffdd44, transparent: true, opacity: 0.9 })
@@ -512,62 +269,43 @@
         muzzleFlash.visible = false;
         pistol.add(muzzleFlash);
 
-        // ============================================================
-        // --- ARMS: CONNECTED CHAINS WITH JOINTS + FINGERS ---
-        // Each arm is: upper arm → elbow sphere → forearm → wrist sphere → hand → fingers
-        // This makes them read as real limbs, not floating rectangles.
-        // ============================================================
-
-        // === RIGHT ARM (grip hand) ===
-        // Upper arm comes from bottom-right of screen
+        // ==================== RIGHT ARM ====================
         const rUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.32), sleeveMat);
         rUpperArm.position.set(0.28, -0.18, 0.20);
         rUpperArm.rotation.set(0.35, 0.35, 0.05);
         viewmodel.add(rUpperArm);
 
-        // Elbow joint (sphere) — connects upper arm to forearm
         const rElbow = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), sleeveAccentMat);
         rElbow.position.set(0.20, -0.22, 0.05);
         viewmodel.add(rElbow);
 
-        // Forearm
         const rForearm = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.095, 0.28), sleeveMat);
         rForearm.position.set(0.13, -0.24, -0.06);
         rForearm.rotation.set(0.05, 0.15, 0);
         viewmodel.add(rForearm);
 
-        // Wrist joint
         const rWrist = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), gloveAccentMat);
         rWrist.position.set(0.075, -0.245, -0.19);
         viewmodel.add(rWrist);
 
-        // Hand (palm wrapping grip)
         const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.09, 0.13), gloveMat);
         rHand.position.set(0.05, -0.26, -0.20);
         rHand.rotation.set(0.18, 0.08, 0);
         viewmodel.add(rHand);
 
-        // Right hand fingers wrapping the grip (4 fingers + thumb)
-        // Fingers point forward (negative Z) and curve around the grip
         const rFingerGeo = new THREE.BoxGeometry(0.022, 0.022, 0.06);
         for (let i = 0; i < 4; i++) {
-            const finger = new THREE.Mesh(rFingerGeo, gloveMat);
-            finger.position.set(
-                0.05 + (i - 1.5) * 0.024,   // spread across the grip
-                -0.29 - i * 0.005,          // slight downward stagger
-                -0.235 - i * 0.01           // wrap forward around grip
-            );
-            finger.rotation.set(0.35, 0.08, 0);
-            viewmodel.add(finger);
-            // Fingertip (skin tone, tiny)
+            const f = new THREE.Mesh(rFingerGeo, gloveMat);
+            f.position.set(0.05 + (i - 1.5) * 0.024, -0.29 - i * 0.005, -0.235 - i * 0.01);
+            f.rotation.set(0.35, 0.08, 0);
+            viewmodel.add(f);
             const tip = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.018), skinMat);
-            tip.position.copy(finger.position);
+            tip.position.copy(f.position);
             tip.position.z -= 0.035;
-            tip.rotation.copy(finger.rotation);
+            tip.rotation.copy(f.rotation);
             viewmodel.add(tip);
         }
 
-        // Right thumb (wraps over the top of the grip from the right side)
         const rThumb = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, 0.055), gloveMat);
         rThumb.position.set(0.085, -0.235, -0.19);
         rThumb.rotation.set(0.5, 0.3, 0.2);
@@ -577,54 +315,43 @@
         rThumbTip.rotation.copy(rThumb.rotation);
         viewmodel.add(rThumbTip);
 
-        // === LEFT ARM (support hand, cups under the pistol) ===
-        // Upper arm comes from bottom-left of screen
+        // ==================== LEFT ARM ====================
         const lUpperArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.32), sleeveMat);
         lUpperArm.position.set(-0.32, -0.20, 0.18);
         lUpperArm.rotation.set(0.35, -0.4, -0.05);
         viewmodel.add(lUpperArm);
 
-        // Elbow joint
         const lElbow = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), sleeveAccentMat);
         lElbow.position.set(-0.24, -0.25, 0.03);
         viewmodel.add(lElbow);
 
-        // Forearm
         const lForearm = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.095, 0.30), sleeveMat);
         lForearm.position.set(-0.16, -0.27, -0.08);
         lForearm.rotation.set(0.05, -0.5, 0);
         viewmodel.add(lForearm);
 
-        // Wrist joint
         const lWrist = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), gloveAccentMat);
         lWrist.position.set(-0.09, -0.28, -0.20);
         viewmodel.add(lWrist);
 
-        // Hand (supporting palm under the pistol)
         const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.085, 0.13), gloveMat);
         lHand.position.set(-0.055, -0.29, -0.21);
         lHand.rotation.set(0.15, -0.2, 0);
         viewmodel.add(lHand);
 
-        // Left hand fingers wrapping up around the grip (from the left side)
         const lFingerGeo = new THREE.BoxGeometry(0.022, 0.022, 0.06);
         for (let i = 0; i < 4; i++) {
-            const finger = new THREE.Mesh(lFingerGeo, gloveMat);
-            finger.position.set(
-                -0.055 + (i - 1.5) * 0.024,  // spread across the grip base
-                -0.30 + i * 0.005,            // slight upward stagger
-                -0.235 - i * 0.01             // wrap forward
-            );
-            finger.rotation.set(0.35, -0.2, 0);
-            viewmodel.add(finger);
+            const f = new THREE.Mesh(lFingerGeo, gloveMat);
+            f.position.set(-0.055 + (i - 1.5) * 0.024, -0.30 + i * 0.005, -0.235 - i * 0.01);
+            f.rotation.set(0.35, -0.2, 0);
+            viewmodel.add(f);
             const tip = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.018), skinMat);
-            tip.position.copy(finger.position);
+            tip.position.copy(f.position);
             tip.position.z -= 0.035;
-            tip.rotation.copy(finger.rotation);
+            tip.rotation.copy(f.rotation);
             viewmodel.add(tip);
         }
 
-        // Left thumb (wraps over the top from the left)
         const lThumb = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, 0.055), gloveMat);
         lThumb.position.set(-0.09, -0.255, -0.195);
         lThumb.rotation.set(0.5, -0.3, -0.2);
@@ -634,7 +361,6 @@
         lThumbTip.rotation.copy(lThumb.rotation);
         viewmodel.add(lThumbTip);
 
-        // Set base transform
         viewmodel.position.copy(VM_BASE_POS);
         viewmodel.scale.setScalar(VM_BASE_SCALE);
 
@@ -644,18 +370,15 @@
         function applyViewmodel(amount) {
             const zOffset = THREE.MathUtils.lerp(-1.2, VM_BASE_POS.z, amount);
             const yOffset = THREE.MathUtils.lerp(-0.9, VM_BASE_POS.y, amount);
-            const xOffset = VM_BASE_POS.x;
-            viewmodel.position.set(xOffset, yOffset, zOffset);
-
+            viewmodel.position.set(VM_BASE_POS.x, yOffset, zOffset);
             const scale = THREE.MathUtils.lerp(0.001, VM_BASE_SCALE, amount);
             viewmodel.scale.setScalar(scale);
-
             viewmodel.visible = amount > 0.01;
         }
 
         applyViewmodel(viewmodelAmount);
 
-        // --- UI ELEMENTS ---
+        // --- UI ---
         const fpsElement = document.getElementById('fps-counter');
         const scoreElement = document.getElementById('score');
         const hitmarker = document.getElementById('hitmarker');
@@ -671,33 +394,26 @@
         let score = 0;
         const shootCooldown = 120;
         let lastShootTime = 0;
-
         let settingsOpen = false;
         let sensitivity = 1.0;
         let currentFov = 90;
 
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2(0, 0);
-
         let muzzleFlashTimer = null;
 
         function shoot() {
             if (settingsOpen) return;
-
             const now = performance.now();
             if (now - lastShootTime < shootCooldown) return;
             lastShootTime = now;
 
             muzzleFlash.visible = true;
             if (muzzleFlashTimer) clearTimeout(muzzleFlashTimer);
-            muzzleFlashTimer = setTimeout(() => {
-                muzzleFlash.visible = false;
-            }, 60);
+            muzzleFlashTimer = setTimeout(() => { muzzleFlash.visible = false; }, 60);
 
             viewmodel.position.z += 0.03;
-            setTimeout(() => {
-                applyViewmodel(viewmodelAmount);
-            }, 50);
+            setTimeout(() => applyViewmodel(viewmodelAmount), 50);
 
             raycaster.setFromCamera(pointer, camera);
             const targetMeshes = targets.map(t => t.mesh);
@@ -707,15 +423,12 @@
                 const hitMesh = intersects[0].object;
                 hitmarker.style.opacity = '1';
                 setTimeout(() => { hitmarker.style.opacity = '0'; }, 100);
-
                 score += 10;
                 scoreElement.textContent = `SCORE: ${score}`;
-
                 respawnTarget(hitMesh);
             }
         }
 
-        // --- SENSITIVITY ---
         controls.pointerSpeed = sensitivity;
 
         sensitivitySlider.addEventListener('input', (e) => {
@@ -724,7 +437,6 @@
             controls.pointerSpeed = sensitivity;
         });
 
-        // --- FOV SLIDER ---
         fovSlider.addEventListener('input', (e) => {
             currentFov = parseInt(e.target.value, 10);
             fovValue.textContent = currentFov;
@@ -732,4 +444,105 @@
             camera.updateProjectionMatrix();
         });
 
-        // --- VIEW
+        viewmodelSlider.addEventListener('input', (e) => {
+            viewmodelAmount = parseFloat(e.target.value);
+            viewmodelValue.textContent = viewmodelAmount.toFixed(2);
+            applyViewmodel(viewmodelAmount);
+        });
+
+        function openSettings() {
+            if (settingsOpen) return;
+            settingsOpen = true;
+            settingsPage.classList.add('active');
+            if (controls.isLocked) controls.unlock();
+            sensitivitySlider.value = sensitivity;
+            sensitivityValue.textContent = sensitivity.toFixed(2);
+            fovSlider.value = currentFov;
+            fovValue.textContent = currentFov;
+            viewmodelSlider.value = viewmodelAmount;
+            viewmodelValue.textContent = viewmodelAmount.toFixed(2);
+        }
+
+        function closeSettings() {
+            if (!settingsOpen) return;
+            settingsOpen = false;
+            settingsPage.classList.remove('active');
+        }
+
+        document.addEventListener('mousedown', (e) => {
+            if (settingsOpen) return;
+            if (!controls.isLocked) { controls.lock(); return; }
+            if (e.button === 0) shoot();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'KeyP') {
+                e.preventDefault();
+                if (settingsOpen) closeSettings();
+                else openSettings();
+                return;
+            }
+            if (settingsOpen) return;
+            if (e.code === 'Space' && controls.isLocked) {
+                e.preventDefault();
+                shoot();
+            }
+        });
+
+        // --- FPS COUNTER ---
+        let frameCount = 0;
+        let lastFpsUpdate = performance.now();
+        let fpsHistory = [];
+
+        function updateFPS(now) {
+            frameCount++;
+            if (now - lastFpsUpdate >= 200) {
+                const elapsed = now - lastFpsUpdate;
+                const currentFps = Math.round((frameCount * 1000) / elapsed);
+                fpsHistory.push(currentFps);
+                if (fpsHistory.length > 3) fpsHistory.shift();
+                const avgFps = Math.round(fpsHistory.reduce((a, b) => a + b, 0) / fpsHistory.length);
+                fpsElement.textContent = `FPS: ${avgFps}`;
+                if (avgFps < 30) fpsElement.style.color = '#ff5555';
+                else if (avgFps < 50) fpsElement.style.color = '#ffaa00';
+                else fpsElement.style.color = '#0f0';
+                frameCount = 0;
+                lastFpsUpdate = now;
+            }
+        }
+
+        // --- ANIMATION LOOP (uncapped FPS) ---
+        let time = 0;
+        let lastTime = performance.now();
+
+        function animate(now) {
+            setTimeout(() => animate(performance.now()), 0);
+            const delta = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+            updateFPS(now);
+            time += delta;
+            targets.forEach((target, index) => {
+                const pulse = 1 + Math.sin(time * 3 + index) * 0.05;
+                target.mesh.scale.set(pulse, pulse, pulse);
+            });
+            renderer.render(scene, camera);
+        }
+
+        setTimeout(() => animate(performance.now()), 0);
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        });
+
+        controls.addEventListener('lock', () => { infoEl.innerHTML = '🎯 oodAimer'; });
+        controls.addEventListener('unlock', () => {
+            if (!settingsOpen) infoEl.innerHTML = '🔫 CLICK TO PLAY';
+        });
+
+        console.log('oodAimer ready.');
+    </script>
+</body>
+</html>
